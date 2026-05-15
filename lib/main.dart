@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/addcards/post_add_screen.dart';
+import 'package:flutter_application_1/features/addcards/pages/post_add_screen.dart';
 import 'package:flutter_application_1/features/favourites/bloc/favourite_bloc.dart';
-import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_details_view.dart';
+import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_details_screen.dart';
 import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_success.screen.dart';
 
 import 'package:flutter_application_1/features/home/presentation/pages/homescreen.dart';

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/utils/app_assets.dart';
-import 'package:flutter_application_1/features/addcards/post_add_screen.dart';
+import 'package:flutter_application_1/features/addcards/pages/post_add_screen.dart';
 import 'package:flutter_application_1/features/favourites/favourites_screen.dart';
 import 'package:flutter_application_1/features/home/presentation/pages/homescreen.dart';
-import 'package:flutter_application_1/features/play/play_screen.dart';
+import 'package:flutter_application_1/features/adPlay/screens/play_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

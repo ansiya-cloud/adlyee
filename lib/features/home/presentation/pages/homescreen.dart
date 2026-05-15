@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/utils/app_assets.dart';
 import 'package:flutter_application_1/features/favourites/bloc/favourite_bloc.dart';
-import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_details_view.dart';
+import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_details_screen.dart';
+import 'package:flutter_application_1/features/home/domain/entities/listing_entity.dart';
 import 'package:flutter_application_1/features/home/presentation/widgets/login_bottomsheet.dart';
 import 'package:flutter_application_1/features/home/presentation/widgets/otp_bottomsheeet.dart';
 import 'package:flutter_application_1/features/home/presentation/widgets/sort_bottomsheet.dart';
@@ -161,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(
         builder: (_) => BlocProvider.value(
           value: context.read<FavouriteBloc>(), // ✅ pass existing bloc
-          child: AddDetailsView(
+          child: AdDetailsView(
             listing: ListingModel.getMockListings()[index],
           ),
         ),
@@ -201,7 +202,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: GridView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: 2,
+                              itemCount: 3,
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
@@ -220,7 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(
         builder: (_) => BlocProvider.value(
           value: context.read<FavouriteBloc>(), // ✅ pass existing bloc
-          child: AddDetailsView(
+          child: AdDetailsView(
             listing: ListingModel.getMockListings()[index],
           ),
         ),
@@ -232,8 +233,16 @@ class _HomeScreenState extends State<HomeScreen> {
 },
 
                                 child: ListingCard(
-                                  listing:
-                                      ListingModel.getMockListings()[index + 4],
+                                 listing: ListingModel.getMockListings()[index + 4].copyWith(
+  showActivityStatus: true,
+  activityStatus: switch (index) {
+      0 => ListingActivityStatus.active,
+      1 => ListingActivityStatus.expiringSoon,
+      2 => ListingActivityStatus.expired,
+      _ => ListingActivityStatus.active,
+    },
+    
+),
                                 ),
                               ),
                             ),

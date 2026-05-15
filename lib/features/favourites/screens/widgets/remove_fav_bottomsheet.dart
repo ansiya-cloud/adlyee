@@ -7,7 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void showRemoveConfirmation(BuildContext context, ListingEntity item) {
-  // apture bloc BEFORE opening sheet
+  
   final bloc = context.read<FavouriteBloc>();
 
   showModalBottomSheet(

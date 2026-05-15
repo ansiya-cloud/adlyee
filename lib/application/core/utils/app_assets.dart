@@ -1,4 +1,12 @@
 class AppAssets {
+
+
+  static const String profileImage =
+      'assets/images/pngs/profileImage.png';
+
+
+
+
   static const baseDir = 'assets/images/svgs';
   static const basePngDir = 'assets/images/pngs';
   static const baseRivDir = 'assets/animations/riv';
@@ -39,6 +47,8 @@ static const map= '$basePngDir/map.png';
   static const filter = '$baseDir/filter.svg';
   static const share = '$baseDir/share.svg';
   static const clockOutline = '$baseDir/clock_outline.svg';
+  static const person= '$baseDir/person.svg';
+
   //Navigation Bar unselected
   static const home = '$baseDir/home.svg';
 

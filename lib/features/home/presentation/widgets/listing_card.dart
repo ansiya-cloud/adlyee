@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/theme/app_theme.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../domain/entities/listing_entity.dart';
@@ -8,6 +9,16 @@ class ListingCard extends StatelessWidget {
   final ListingEntity listing;
 
   const ListingCard({super.key, required this.listing});
+
+Color _activityDotColor(ListingActivityStatus? status) {
+  return switch (status) {
+    ListingActivityStatus.active => Colors.green,
+    ListingActivityStatus.expiringSoon => Colors.orange,
+    ListingActivityStatus.expired => Colors.red,
+    null => Colors.transparent,
+  };
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -54,14 +65,33 @@ class ListingCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 // Title
-                Text(
-                  listing.title,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.textPrimary,
-                  ),
-                ),
+         Row(
+  children: [
+    Text(
+      listing.title,
+      style: GoogleFonts.poppins(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppTheme.textPrimary,
+      ),
+    ),
+
+    if (listing.showActivityStatus) ...[
+      const SizedBox(width: 6),
+
+      Container(
+        width: 8,
+        height: 8,
+        decoration: BoxDecoration(
+          color: _activityDotColor(
+            listing.activityStatus,
+          ),
+          shape: BoxShape.circle,
+        ),
+      ),
+    ],
+  ],
+),
                 const SizedBox(height: 4),
                 // Date + views
                 Row(
@@ -133,14 +163,13 @@ class ListingCard extends StatelessWidget {
           ),
           // Tag ribbon
           if (listing.tag != ListingTag.none)
-            Positioned(
-              top: -0.5,
-              right: -5,
-              child: Transform.rotate(
-                angle:  45 * 3.14159 / 180,
-                child: _TagBadge(tag: listing.tag),
-              ),
-            ),
+          Positioned(
+  top: 0,
+  right: 0,
+  child: _TagBadge(
+    tag: listing.tag,
+  ),
+),
         ],
       ),
     );
@@ -149,58 +178,39 @@ class ListingCard extends StatelessWidget {
 
 class _TagBadge extends StatelessWidget {
   final ListingTag tag;
+
   const _TagBadge({required this.tag});
 
   @override
   Widget build(BuildContext context) {
-    final config = _tagConfig(tag);
-    return ClipPath(
-      clipper: _RibbonClipper(),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: config.$1,
-        ),
-        child: Text(
-          config.$2,
-          style: GoogleFonts.poppins(
-            fontSize: 9,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-          ),
-        ),
-      ),
+    return SvgPicture.asset(
+      _tagImage(tag),
+      width: 55,
+      fit: BoxFit.contain,
     );
   }
 
-  (Color, String) _tagConfig(ListingTag tag) => switch (tag) {
-        ListingTag.newTag => (AppTheme.tagNew, 'New'),
-        ListingTag.featured => (AppTheme.tagFeatured, 'Featured'),
-        ListingTag.urgent => (AppTheme.tagUrgent, 'Urgent'),
-        ListingTag.suitable => (AppTheme.tagSuitable, 'Suitable'),
-        ListingTag.none => (Colors.transparent, ''),
-      };
-}
+  String _tagImage(ListingTag tag) {
+    return switch (tag) {
+      ListingTag.newTag =>
+        'assets/images/svgs/green.svg',
 
-class _RibbonClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final path = Path();
-    final cutSize = 8.0;
-    
-    path.moveTo(cutSize, 0);
-    path.lineTo(size.width, 0);
-    path.lineTo(size.width - cutSize, size.height);
-    path.lineTo(0, size.height);
-    path.lineTo(cutSize, 0);
-    path.close();
-    
-    return path;
+      ListingTag.featured =>
+        'assets/images/svgs/magenta.svg',
+
+      ListingTag.urgent =>
+        'assets/images/svgs/red.svg',
+
+      // ListingTag.suitable =>
+      //   'assets/ribbons/suitable.png',
+
+      ListingTag.none =>
+         '',
+    };
   }
-
-  @override
-  bool shouldReclip(_RibbonClipper oldClipper) => false;
 }
+
+
 
 class _AdCard extends StatelessWidget {
   @override

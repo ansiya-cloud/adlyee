@@ -1,5 +1,6 @@
 import '../../domain/entities/listing_entity.dart';
 
+// Today grid
 class ListingModel extends ListingEntity {
   const ListingModel({
     required super.id,
@@ -12,6 +13,8 @@ class ListingModel extends ListingEntity {
     required super.tag,
     required super.status,
     super.isAd,
+    super.showActivityStatus,  // ✅ NEW
+    super.activityStatus,      // ✅ NEW
   });
 
   factory ListingModel.fromJson(Map<String, dynamic> json) {
@@ -35,7 +38,28 @@ class ListingModel extends ListingEntity {
     );
   }
 
-  // Mock data factory
+  // ✅ Override copyWith to return ListingModel not ListingEntity
+  @override
+  ListingModel copyWith({
+    bool? showActivityStatus,
+    ListingActivityStatus? activityStatus,
+  }) {
+    return ListingModel(
+      id: id,
+      title: title,
+      description: description,
+      date: date,
+      views: views,
+      location: location,
+      price: price,
+      tag: tag,
+      status: status,
+      isAd: isAd,
+      showActivityStatus: showActivityStatus ?? this.showActivityStatus,
+      activityStatus: activityStatus ?? this.activityStatus,
+    );
+  }
+
   static List<ListingModel> getMockListings() {
     return [
       // Today's listings
@@ -48,6 +72,8 @@ class ListingModel extends ListingEntity {
         location: 'Palazhi, Calicut',
         tag: ListingTag.newTag,
         status: ListingStatus.viewed,
+        showActivityStatus: false,          // ✅
+        activityStatus: ListingActivityStatus.active, // ✅
       ),
       const ListingModel(
         id: '2',
@@ -58,6 +84,8 @@ class ListingModel extends ListingEntity {
         location: 'Pantheramkavu, Calicut',
         tag: ListingTag.featured,
         status: ListingStatus.unread,
+        showActivityStatus: false,          // ✅
+        activityStatus: ListingActivityStatus.active, // ✅
       ),
       const ListingModel(
         id: '3',
@@ -68,6 +96,8 @@ class ListingModel extends ListingEntity {
         location: 'Palazhi, Calicut',
         tag: ListingTag.urgent,
         status: ListingStatus.unread,
+        showActivityStatus: false,          // ✅
+        activityStatus: ListingActivityStatus.active, // ✅
       ),
       // Ad card placeholder
       const ListingModel(
@@ -91,6 +121,8 @@ class ListingModel extends ListingEntity {
         location: 'Pantheramkavu, Calicut',
         tag: ListingTag.none,
         status: ListingStatus.unread,
+        showActivityStatus: true,                      // ✅
+        activityStatus: ListingActivityStatus.active,  // ✅ green dot
       ),
       const ListingModel(
         id: '5',
@@ -101,6 +133,20 @@ class ListingModel extends ListingEntity {
         location: 'Palazhi, Calicut',
         tag: ListingTag.newTag,
         status: ListingStatus.unread,
+        showActivityStatus: true,                          // ✅
+        activityStatus: ListingActivityStatus.expiringSoon, // ✅ orange dot
+      ),
+      const ListingModel(
+        id: '6',
+        title: 'Job Opening',
+        description: 'Lorem Ipsum Dolor Sit Amet, Consectetur Elit Sed.',
+        date: '10 Jul 2025',
+        views: 200,
+        location: 'Govt. Cyberpark, Calicut',
+        tag: ListingTag.none,
+        status: ListingStatus.unread,
+        showActivityStatus: true,                      // ✅
+        activityStatus: ListingActivityStatus.expired, // ✅ red dot
       ),
     ];
   }

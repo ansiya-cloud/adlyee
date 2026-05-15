@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/utils/app_assets.dart';
-import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_details_view.dart';
+import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_details_screen.dart';
 import 'package:flutter_application_1/features/home/data/models/model.dart';
 import 'package:flutter_application_1/presentation/core/widgets/custom_button.dart';
 import 'package:flutter_application_1/presentation/core/widgets/custom_textfield.dart';

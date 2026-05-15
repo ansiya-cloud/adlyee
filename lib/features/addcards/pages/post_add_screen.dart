@@ -2,10 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/utils/app_assets.dart';
-import 'package:flutter_application_1/features/home/ads/presentation/pages/ad_preview.screen.dart';
+import 'package:flutter_application_1/features/adPlay/model.dart';
+import 'package:flutter_application_1/features/addcards/pages/ad_preview.screen.dart';
 
 class PostAdScreen extends StatefulWidget {
-  const PostAdScreen({super.key});
+   final AdDetail? ad; 
+  const PostAdScreen({super.key, this.ad});
 
   @override
   State<PostAdScreen> createState() => _PostYourAdScreenState();
@@ -35,6 +37,11 @@ class _PostYourAdScreenState extends State<PostAdScreen> {
 
   static const primaryColor = Color(0xFF2D6DA8);
   static const darkColor = Color(0xFF1A1A2E);
+
+
+
+
+  
 
   @override
   Widget build(BuildContext context) {
@@ -582,40 +589,4 @@ class _PostYourAdScreenState extends State<PostAdScreen> {
       ),
     );
   }
-}
-
-// ─── Map Painter (fake map grid) ──────────────────────────────────────
-
-class _MapPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.grey.shade300
-      ..strokeWidth = 1.5
-      ..style = PaintingStyle.stroke;
-
-    final bgPaint = Paint()..color = const Color(0xFFEEEEEE);
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
-
-    // Horizontal roads
-    for (double y = 20; y < size.height; y += 30) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-    // Vertical roads
-    for (double x = 20; x < size.width; x += 40) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-
-    // Blocks
-    final blockPaint = Paint()..color = Colors.grey.shade200;
-    for (double y = 22; y < size.height - 30; y += 30) {
-      for (double x = 22; x < size.width - 40; x += 40) {
-        canvas.drawRect(
-            Rect.fromLTWH(x, y, 36, 26), blockPaint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
